@@ -110,7 +110,7 @@ begin
    Add_Root (N1); 
    Add_Edge (N1, N2, Ref_Counting);
    Add_Edge (N2, N3, Ref_Counting);
-   Remove_Root (N1); -- This drops N1 to 0, which should cascade drop N2, then N3.
+   Remove_Root (N1, Ref_Counting); -- This drops N1 to 0, which should cascade drop N2, then N3.
    Put_Line ("  10.1 Assert cascading delete clears all objects");
    Assert (Get_Allocated_Count = 0, "Cascading delete failed in Ref Counting");
    Put_Line ("      PASS");
@@ -124,7 +124,7 @@ begin
    -- Add both to roots to keep them alive initially
    Add_Root (N1); Add_Root (N2);
    -- Now remove both from roots - the cycle should keep them alive (leak)
-   Remove_Root (N1); Remove_Root (N2);
+   Remove_Root (N1, Ref_Counting); Remove_Root (N2, Ref_Counting);
    Put_Line ("  11.1 Assert circular references leak in pure Ref Counting");
    Assert (Get_Allocated_Count = 2, "Cycle didn't leak - unexpected behavior!");
    Put_Line ("      PASS");

@@ -24,6 +24,8 @@ check:
 	mkdir -p $(OBJ_DIR) $(BIN_DIR)
 	$(GNAT) -gnat2022 -gnata -Isrc -D $(OBJ_DIR) -o $(BIN_DIR)/check_gc_tracing check_gc_tracing.adb
 	$(BIN_DIR)/check_gc_tracing
+	$(GNAT) -gnat2022 -gnata -Isrc -D $(OBJ_DIR) -o $(BIN_DIR)/check_gc_refcount check_gc_refcount.adb
+	$(BIN_DIR)/check_gc_refcount
 
 clean:
 	rm -rf $(OBJ_DIR)/* $(BIN_DIR)/*

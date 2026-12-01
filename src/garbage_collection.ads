@@ -30,7 +30,7 @@ package Garbage_Collection is
 
    --  Root Set Management (Simulating the stack/global references)
    procedure Add_Root (ID : Node_ID);
-   procedure Remove_Root (ID : Node_ID);
+   procedure Remove_Root (ID : Node_ID; Algo : GC_Algorithm := Tracing);
 
    --  Graph Management (Simulating object references)
    --  If Algo = Ref_Counting, Add_Edge/Remove_Edge will update counts and free immediately if 0.

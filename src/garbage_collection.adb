@@ -62,7 +62,7 @@ package body Garbage_Collection is
    ------------------
    -- Remove_Root  --
    ------------------
-   procedure Remove_Root (ID : Node_ID) is
+   procedure Remove_Root (ID : Node_ID; Algo : GC_Algorithm := Tracing) is
    begin
       for I in 1 .. Root_Count loop
          if Roots (I) = ID then
@@ -71,10 +71,10 @@ package body Garbage_Collection is
             Roots (Root_Count) := Null_Node;
             Root_Count := Root_Count - 1;
             
-            --  Ref counting GC triggers here
+            --  Ref counting GC triggers here; a tracing collector never frees on its own
             if Heap (ID).Ref_Count > 0 then
                Heap (ID).Ref_Count := Heap (ID).Ref_Count - 1;
-               if Heap (ID).Ref_Count = 0 then
+               if Algo = Ref_Counting and then Heap (ID).Ref_Count = 0 then
                   Free_Node (ID, Ref_Counting);
                end if;
             end if;
