@@ -1,4 +1,4 @@
-.PHONY: all test clean
+.PHONY: all test check clean
 
 GNAT = gnatmake
 OBJ_DIR = obj
@@ -18,6 +18,12 @@ $(BIN_DIR)/tests: src/tests.adb
 test: $(BIN_DIR)/tests
 	@echo "Running V&V test suite..."
 	@$(BIN_DIR)/tests
+
+# Randomised comparison of the collectors with an independent graph model (seed 8086)
+check:
+	mkdir -p $(OBJ_DIR) $(BIN_DIR)
+	$(GNAT) -gnat2022 -gnata -Isrc -D $(OBJ_DIR) -o $(BIN_DIR)/check_gc_tracing check_gc_tracing.adb
+	$(BIN_DIR)/check_gc_tracing
 
 clean:
 	rm -rf $(OBJ_DIR)/* $(BIN_DIR)/*
